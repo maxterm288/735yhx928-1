@@ -1,339 +1,271 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MAXTERM - Soluciones Informáticas y de Diseño</title>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{color-scheme:only light}
-body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif;overflow:hidden}
-#scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-
-/* ===== SECCIONES: cada una tiene su escena fija (fondo + capas) detrás del contenido ===== */
-.seccion{position:relative;width:100%;isolation:isolate;background:#000;
-  --tx:#fff;--tx2:#ccc;--card:rgba(0,0,0,.15);--card-h:rgba(0,0,0,.25);--bd:rgba(255,255,255,.08)}
-#inicio,#servicios{--tx:#000;--tx2:#333;--card:rgba(255,255,255,.12);--card-h:rgba(255,255,255,.2)}
-#inicio{height:300vh;height:300dvh}
-#portafolio .contenido,#contacto .contenido{min-height:160vh;min-height:160dvh}
-
-/* La escena mide SIEMPRE una pantalla, sin importar cuánto crezca el contenido */
-.escena{position:sticky;top:0;z-index:1;height:100vh;height:100dvh;
-  margin-bottom:-100vh;margin-bottom:-100dvh;overflow:hidden;background:#000}
-.escena img{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
-.fondo{object-fit:cover}
-.capa{object-fit:contain;background:transparent;transform:translateY(100%);opacity:0;will-change:transform}
-
-.contenido{position:relative;z-index:10;min-height:100vh;min-height:100dvh;display:flex;
-  align-items:center;justify-content:center;padding:4rem 2rem;color:var(--tx)}
-#inicio .contenido{position:sticky;top:0;height:100vh;height:100dvh;min-height:0}
-.inner{max-width:1400px;width:100%;margin:0 auto}
-.bloque{padding:2.5rem;text-align:center}
-#inicio .bloque{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:32px;padding:3rem}
-#portafolio .bloque{background:rgba(0,0,0,.25);backdrop-filter:blur(4px);border:1px solid var(--bd);border-radius:32px}
-
-/* ===== TEXTOS ===== */
-.titulo{font-size:clamp(2rem,5vw,3rem);font-weight:400;margin-bottom:2.5rem}
-.grad{background:linear-gradient(135deg,var(--tx),var(--tx2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sub{opacity:.8;margin-bottom:2rem}
-.hero{display:none}
-.hero.on{display:block}
-.maxterm{display:block;font-size:clamp(2.5rem,10vw,6rem);font-weight:900;letter-spacing:.05em}
-.hero-sub{font-size:clamp(1.2rem,4vw,2rem);font-weight:400;margin:.5rem 0}
-.hero-text{max-width:700px;margin:1rem auto 0;line-height:1.6}
-
-/* ===== TARJETAS ===== */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.card{display:block;text-decoration:none;color:inherit;text-align:center;padding:1.5rem;
-  background:var(--card);backdrop-filter:blur(4px);border:1px solid var(--bd);border-radius:20px;transition:all .3s ease}
-.card:hover{background:var(--card-h);transform:translateY(-5px)}
-.card img{width:100%;max-width:260px;height:auto;border-radius:16px;margin-bottom:1rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
-.ico{font-size:2rem;margin-bottom:.5rem}
-.ct{font-size:1.2rem;font-weight:400;margin:.5rem 0}
-.tx{font:.85rem/1.5 'Helvetica Neue',sans-serif;opacity:.85}
-.badge{display:inline-block;padding:.2rem .9rem;border-radius:20px;font-size:.75rem;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1)}
-.badge.pop{background:rgba(255,215,0,.15);border-color:rgba(255,215,0,.3);color:#ffd700}
-.nota{text-align:center;font-size:.75rem;opacity:.6;margin-top:2rem}
-
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;margin-top:1rem;border-radius:40px;
-  text-decoration:none;font-weight:bold;font-size:.85rem;color:#fff;transition:all .3s ease}
-.btn-primary{background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)}
-.btn-primary:hover{transform:scale(1.03);background:rgba(0,0,0,.6)}
-.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);animation:glow 2s infinite}
-.btn-wa:hover{transform:scale(1.05)}
-@keyframes glow{0%,100%{box-shadow:0 0 5px rgba(37,211,102,.3)}50%{box-shadow:0 0 15px rgba(37,211,102,.6)}}
-
-/* ===== FOOTER ===== */
-.footer{position:relative;z-index:10;background:#050508;padding:2rem 0 1rem;border-top:1px solid rgba(255,255,255,.08)}
-.footer-content{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;max-width:1200px;margin:0 auto;padding:0 20px}
-.footer-logo{display:flex;align-items:center;gap:1rem}
-.footer-logo img{width:45px;height:45px;object-fit:contain;background:rgba(255,255,255,.1);border-radius:10px;padding:6px}
-.footer-text h3{font-size:.85rem;font-weight:400;margin-bottom:.2rem}
-.footer-text p{font-size:.7rem;opacity:.5}
-.footer a{color:#fff;opacity:.5;text-decoration:none;transition:opacity .3s;font-size:.85rem}
-.footer a:hover{opacity:1}
-.footer-links a{margin:0 .5rem}
-.footer-social{display:flex;gap:1rem}
-.footer-social a{font-size:1.3rem}
-.footer-bottom{text-align:center;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);font-size:.7rem;opacity:.4}
-.visor{max-width:320px;margin:0 auto 2rem;background:#fafafa;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.visor model-viewer{width:100%;height:260px;background:#fafafa;display:block}
-.visor span{position:absolute;bottom:15px;right:15px;background:rgba(0,0,0,.7);color:#fff;padding:6px 12px;border-radius:20px;font:11px sans-serif;pointer-events:none}
-
-/* ===== MENÚ Y WHATSAPP FLOTANTE ===== */
-.menu-toggle{position:fixed;top:20px;right:20px;z-index:1000;width:50px;height:50px;border-radius:50%;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);transition:all .3s ease}
-.menu-toggle:hover{background:rgba(0,0,0,.8);transform:scale(1.05)}
-.menu-toggle span{width:25px;height:2px;background:#fff;border-radius:2px;transition:all .3s ease}
-.menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(8px,8px)}
-.menu-toggle.active span:nth-child(2){opacity:0}
-.menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(8px,-8px)}
-.menu-panel{position:fixed;top:0;right:-300px;width:280px;height:100vh;height:100dvh;z-index:999;
-  background:rgba(0,0,0,.85);backdrop-filter:blur(16px);border-left:1px solid rgba(255,255,255,.1);
-  display:flex;flex-direction:column;gap:25px;padding:100px 30px 40px;transition:right .4s ease}
-.menu-panel.active{right:0}
-.menu-panel a{color:#fff;text-decoration:none;font-size:1.3rem;letter-spacing:1px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);transition:all .3s ease}
-.menu-panel a:hover{color:#ccc;transform:translateX(-8px);border-bottom-color:rgba(255,255,255,.3)}
-.menu-overlay{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:all .3s ease}
-.menu-overlay.active{opacity:1;visibility:visible}
-.wa-float{position:fixed;bottom:20px;right:20px;z-index:1001;width:60px;height:60px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;text-decoration:none;
-  background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 0 15px rgba(37,211,102,.5);
-  animation:flota 2s ease-in-out infinite,glow 2s infinite;transition:transform .2s}
-.wa-float:hover{transform:scale(1.1);animation:none}
-@keyframes flota{50%{transform:translateY(-10px)}}
-
-@media(min-width:1200px){.card img{max-width:320px}}
-@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){
-  .contenido{padding:2rem 1rem}
-  .bloque,#inicio .bloque{padding:1.5rem}
-  .grid{grid-template-columns:1fr}
-  .card img{max-width:130px}
-  .footer-content,.footer-logo{flex-direction:column;text-align:center}
-  .wa-float{width:50px;height:50px;font-size:1.6rem;bottom:15px;right:15px}
-  .menu-panel{width:260px;padding:80px 25px 30px}
-  .menu-panel a{font-size:1.1rem}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxterm Soluciones Informáticas y de Diseño</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="logomaxterm.png">
 </head>
 <body>
+    <!-- Fondo de partículas -->
+    <div id="particles-js"></div>
+    
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="logomaxterm.png" alt="Maxterm Soluciones" id="logo-img">
+                    <span class="logo-text">MAXTERM</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li class="nav-item"><a href="#planes" class="nav-link">Planes</a></li>
+                    <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-<div class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></div>
-<nav class="menu-panel" id="menu-panel">
-  <a href="#inicio">🏠 INICIO</a>
-  <a href="#servicios">⚙️ SERVICIOS</a>
-  <a href="#portafolio">📁 PORTAFOLIO</a>
-  <a href="#planes">📦 PLANES</a>
-  <a href="#contacto">📞 CONTACTO</a>
-</nav>
-<div class="menu-overlay" id="menu-overlay"></div>
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="text-gradient">MAXTERM</span>
+                    <span class="typewriter">Soluciones Informáticas y de Diseño</span>
+                </h1>
+<p class="hero-subtitle">Transformo ideas en <span class="text-neon">ecosistemas digitales</span> completos</p>
+<p class="hero-text">MAXTERM por Mario Sandoval • Desde diseño vectorial y modelado 3D hasta desarrollo full-stack y automatización inteligente. Soluciones que integran creatividad y tecnología.</p>
+                
+                
+                <div class="hero-buttons">
+                    <a href="#contacto" class="btn btn-primary pulse">
+                        <i class="fas fa-rocket"></i> Iniciar Proyecto
+                    </a>
+                    <a href="#servicios" class="btn btn-secondary">
+                        <i class="fas fa-cogs"></i> Ver Servicios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<div id="scroll">
+    <!-- Sección Servicios -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Soluciones Integrales para tu <span class="text-gradient">Negocio Digital</span></h2>
+            
+            <div class="services-grid">
+                <!-- Servicio 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="service-title">🌐 DESARROLLO WEB</h3>
+                    <p class="service-text">Landing pages, sitios corporativos y aplicaciones web completas con frontend moderno y backend robusto.</p>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="service-title">💻 SISTEMAS Y PROGRAMAS</h3>
+                    <p class="service-text">Aplicaciones de escritorio, sistemas de gestión, plataformas con base de datos y autenticación.</p>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="service-title">🎨 DISEÑO GRÁFICO</h3>
+                    <p class="service-text">Branding completo, identidad visual, logos, posts para redes sociales y diseño UI/UX profesional.</p>
+                </div>
+                
+                <!-- Servicio 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="service-title">🎭 MODELADO 3D</h3>
+                    <p class="service-text">Modelado de productos, personajes, arquitectura, renders profesionales y modelos interactivos para web.</p>
+                </div>
+                
+                <!-- Servicio 5 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="service-title">⚙️ AUTOMATIZACIÓN</h3>
+                    <p class="service-text">Automatizo procesos repetitivos, genero reportes automáticos, creo bots y scripts personalizados.</p>
+                </div>
+                
+                <!-- Servicio 6 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="service-title">🛠️ INTEGRACIÓN TOTAL</h3>
+                    <p class="service-text">Combino todos estos servicios en soluciones completas que funcionan como un solo ecosistema.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- INICIO -->
-  <section class="seccion" id="inicio">
-    <div class="escena">
-      <img class="fondo" src="fondo.png" alt="">
-      <img class="capa" id="capa1-inicio" src="capa1.png" alt="">
-      <img class="capa" id="capa2-inicio" src="capa2.png" alt="">
-    </div>
-    <div class="contenido"><div class="inner"><div class="bloque">
-      <div class="hero on">
-        <span class="maxterm">MAXTERM</span>
-        <h1 class="hero-sub">Soluciones Informáticas y de Diseño</h1>
-        <p class="hero-text">Transformo ideas en ecosistemas digitales completos</p>
-      </div>
-      <div class="hero">
-        <span class="maxterm">Desarrollo Web</span>
-        <h2 class="hero-sub">Creamos tu presencia digital</h2>
-        <p class="hero-text">Landing pages, sitios corporativos y aplicaciones web completas</p>
-      </div>
-      <div class="hero">
-        <span class="maxterm">Diseño + Tecnología</span>
-        <h2 class="hero-sub">Creatividad y automatización</h2>
-        <p class="hero-text">Diseño gráfico, modelado 3D y automatización inteligente</p>
-      </div>
-    </div></div></div>
-  </section>
+    <!-- Sección Portafolio -->
+    <section class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Proyectos <span class="text-gradient">Realizados</span></h2>
+            <p class="section-subtitle">Mira ejemplos de soluciones completas implementadas</p>
+            
+            <div class="portfolio-button">
+                <a href="https://marue2728.github.io/Portafolio/" target="_blank" class="btn btn-accent btn-large pulse">
+                    <i class="fas fa-external-link-alt"></i> 🔍 VER PORTAFOLIO COMPLETO DE PROYECTOS DE MUESTRA
+                </a>
+            </div>
+        </div>
+    </section>
 
-  <!-- SERVICIOS -->
-  <section class="seccion" id="servicios">
-    <div class="escena">
-      <img class="fondo" src="fondo-servicios.png" alt="">
-      <img class="capa" id="capa1-servicios" src="capa1-servicios.png" alt="">
-    </div>
-    <div class="contenido"><div class="inner"><div class="bloque">
-      <h2 class="titulo">Soluciones Integrales para tu <span class="grad">Negocio Digital</span></h2>
-      <div class="grid">
-        <div class="card"><img src="desarrolloweb.png" alt="Desarrollo Web" onerror="this.src='https://placehold.co/300x200/16213e/white?text=Web'"><div class="ico"><i class="fas fa-globe"></i></div><h3 class="ct">🌐 DESARROLLO WEB</h3><p class="tx">Landing pages, sitios corporativos y aplicaciones web completas.</p></div>
-        <div class="card"><img src="sistemas.png" alt="Sistemas" onerror="this.src='https://placehold.co/300x200/16213e/white?text=Sistemas'"><div class="ico"><i class="fas fa-laptop-code"></i></div><h3 class="ct">💻 SISTEMAS Y PROGRAMAS</h3><p class="tx">Aplicaciones de escritorio, sistemas de gestión y bases de datos.</p></div>
-        <div class="card"><img src="diseno.png" alt="Diseño Gráfico" onerror="this.src='https://placehold.co/300x200/16213e/white?text=Diseño'"><div class="ico"><i class="fas fa-palette"></i></div><h3 class="ct">🎨 DISEÑO GRÁFICO</h3><p class="tx">Branding, identidad visual, logos y diseño UI/UX profesional.</p></div>
-        <div class="card"><img src="modelado3d.png" alt="Modelado 3D" onerror="this.src='https://placehold.co/300x200/16213e/white?text=3D'"><div class="ico"><i class="fas fa-cube"></i></div><h3 class="ct">🎭 MODELADO 3D</h3><p class="tx">Modelado de productos, personajes, arquitectura y renders.</p></div>
-        <div class="card"><img src="automatizacion.png" alt="Automatización" onerror="this.src='https://placehold.co/300x200/16213e/white?text=Auto'"><div class="ico"><i class="fas fa-robot"></i></div><h3 class="ct">⚙️ AUTOMATIZACIÓN</h3><p class="tx">Automatizo procesos repetitivos, reportes automáticos y bots.</p></div>
-        <div class="card"><img src="integracion.png" alt="Integración Total" onerror="this.src='https://placehold.co/300x200/16213e/white?text=Integración'"><div class="ico"><i class="fas fa-puzzle-piece"></i></div><h3 class="ct">🛠️ INTEGRACIÓN TOTAL</h3><p class="tx">Combino todos los servicios en un solo ecosistema.</p></div>
-      </div>
-    </div></div></div>
-  </section>
+    <!-- Sección Planes -->
+    <section class="plans" id="planes">
+        <div class="container">
+            <h2 class="section-title">Paquetes de <span class="text-gradient">Soluciones Personalizadas</span></h2>
+            
+            <div class="plans-grid">
+                <!-- Plan Básico -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-title">PLAN BÁSICO</h3>
+                        <div class="plan-badge">Inicial</div>
+                    </div>
+                    <div class="plan-content">
+                        <a href="planbasico.pdf" download class="btn btn-download">
+                            <i class="fas fa-download"></i> DESCARGAR PDF DETALLADO
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Plan Estándar -->
+                <div class="plan-card featured">
+                    <div class="plan-header">
+                        <h3 class="plan-title">PLAN ESTÁNDAR</h3>
+                        <div class="plan-badge popular">Popular</div>
+                    </div>
+                    <div class="plan-content">
+                        <a href="planestandar.pdf" descargar clase="btn btn-descargar">
+                            <i clase="descarga fas fa"></i> DESCARGAR PDF DETALLADO
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Plan Pro -->
+                <div clase="tarjeta de plan">
+                    <div clase="encabezado del plan">
+                        <h3 clase="título del plan">PLAN PRO</h3>
+                        <div clase="plan-insignia">Premium</div>
+                    </div>
+                    <div clase="contenido del plan">
+                        <a href="planpro.pdf" descargar clase="btn btn-descargar">
+                            <i clase="descarga fas fa"></i> DESCARGAR PDF DETALLADO
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <p clase="nota de planes">* Todos los aviones son personalizables. Contáctame para ajustar a tus necesidades específicas.</p>
+        </div>
+    </sección>
 
-  <!-- PORTAFOLIO -->
-  <section class="seccion" id="portafolio">
-    <div class="escena">
-      <img class="fondo" src="fondo-portafolio.png" alt="">
-      <img class="capa" id="capa1-portafolio" src="capa1-portafolio.png" alt="">
-    </div>
-    <div class="contenido"><div class="inner"><div class="bloque">
-      <h2 class="titulo">Proyectos <span class="grad">Realizados</span></h2>
-      <p class="sub">Mira ejemplos de soluciones completas implementadas</p>
-      <a href="https://marue2728.github.io/Portafolio/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> 🔍 VER PORTAFOLIO COMPLETO</a>
-    </div></div></div>
-  </section>
+    <!-- Sección Contacto -->
+    <sección clase="contacto" id="contacto">
+        <div clase="contenedor">
+            <h2 clase="título de la sección">Hablemos de tu <span clase="gradiente de texto">Proyecto</span></h2>
+            
+            <div clase="cuadrícula de contacto">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/50360035661" objetivo="_en blanco" clase="Whatsapp con tarjeta de contacto">
+                    <div clase="icono de contacto">
+                        <i clase="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 clase="título de contacto">📱 WhatsApp Directo</h3>
+                    <p clase="texto de contacto">💬 Chat Directo por WhatsApp</p>
+                </a>
+                
+                <!-- Correo electrónico -->
+                <a href="mailto:maxterm288@gmail.com" clase="correo electrónico con tarjeta de contacto">
+                    <div clase="icono de contacto">
+                        <i clase="sobre fas fa"></i>
+                    </div>
+                    <h3 clase="título de contacto">📧 Consulta por correo electrónico</h3>
+                    <p clase="texto de contacto">✉️ Enviar Correo Electrónico</p>
+                </a>
+                
+                <!-- TikTok -->
+                <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" objetivo="_en blanco" clase="tarjeta de contacto tiktok">
+                    <div clase="icono de contacto">
+                        <i clase="fab fa-tiktok"></i>
+                    </div>
+                    <h3 clase="título de contacto">🎥 TikTok Profesional</h3>
+                    <p clase="texto de contacto">🎬 Ver Demos en TikTok</p>
+                </a>
+            </div>
+        </div>
+    </sección>
 
-  <!-- PLANES -->
-  <section class="seccion" id="planes">
-    <div class="escena">
-      <img class="fondo" src="fondo-planes.png" alt="">
-      <img class="capa" id="capa1-planes" src="capa1-planes.png" alt="">
-    </div>
-    <div class="contenido"><div class="inner"><div class="bloque">
-      <h2 class="titulo">Paquetes de <span class="grad">Soluciones Personalizadas</span></h2>
-      <div class="grid">
-        <div class="card"><img src="planbasico.png" alt="Plan Básico" onerror="this.src='https://placehold.co/300x200/16213e/white?text=Básico'"><h3 class="ct">PLAN BÁSICO</h3><div class="badge">Inicial</div><br><a href="planbasico.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> DESCARGAR PDF</a></div>
-        <div class="card"><img src="planestandar.png" alt="Plan Estándar" onerror="this.src='https://placehold.co/300x200/0f3460/white?text=Estándar'"><h3 class="ct">PLAN ESTÁNDAR</h3><div class="badge pop">Popular</div><br><a href="planestandar.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> DESCARGAR PDF</a></div>
-        <div class="card"><img src="planpro.png" alt="Plan Pro" onerror="this.src='https://placehold.co/300x200/533483/white?text=Pro'"><h3 class="ct">PLAN PRO</h3><div class="badge">Premium</div><br><a href="planpro.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> DESCARGAR PDF</a></div>
-        <div class="card"><img src="planpersonalizado.png" alt="Plan Personalizado" onerror="this.src='https://placehold.co/300x200/1a1a2e/white?text=Personalizado'"><h3 class="ct">PLAN PERSONALIZADO</h3><div class="badge">A tu medida</div><br><a href="https://wa.me/50360035661" target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> COTIZAR POR WHATSAPP</a></div>
-      </div>
-      <p class="nota">* Todos los planes son personalizables. Contáctame para ajustar a tus necesidades específicas.</p>
-    </div></div></div>
-  </section>
+    <!-- Pie de página -->
+    <pie clase="pie de página">
+        <div clase="contenedor">
+            <div clase="contenido del pie de página">
+                <div clase="logotipo de pie de página">
+                    <img src="logomaxterm.png" alt=„Maxterm" clase="footer-logo-img">
+                    <div clase="texto de pie de página">
+                        <h3>Maxterm Soluciones Informáticas y de Diseño</h3>
+                        <p>Transformando ideas en realidades digitales</p>
+                    </div>
+                </div>
+                
+                <div clase="pie-social">
+                    <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" objetivo="_en blanco" clase="enlace social">
+                        <i clase="fab fa-tiktok"></i>
+                    </a>
+                </div>
+                
+                <div clase="enlaces de pie de página">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#planes">Aviones</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+            </div>
+            
+            <div clase="pie inferior">
+                <p>&copiar; 2024 Maxterm Soluciones. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </pie>
 
-  <!-- CONTACTO -->
-  <section class="seccion" id="contacto">
-    <div class="escena">
-      <img class="fondo" src="fondo-contacto.png" alt="">
-      <img class="capa" id="capa1-contacto" src="capa1-contacto.png" alt="">
-    </div>
-    <div class="contenido"><div class="inner"><div class="bloque">
-      <h2 class="titulo">Hablemos de tu <span class="grad">Proyecto</span></h2>
-      <div class="grid">
-        <a href="https://wa.me/50360035661" target="_blank" rel="noopener" class="card"><div class="ico"><i class="fab fa-whatsapp"></i></div><h3 class="ct">📱 WhatsApp Directo</h3><p class="tx">💬 Chat Directo por WhatsApp</p></a>
-        <a href="mailto:maxterm288@gmail.com" class="card"><div class="ico"><i class="fas fa-envelope"></i></div><h3 class="ct">📧 Consulta por Email</h3><p class="tx">✉️ Enviar Correo Electrónico</p></a>
-        <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" target="_blank" rel="noopener" class="card"><div class="ico"><i class="fab fa-tiktok"></i></div><h3 class="ct">🎥 TikTok Profesional</h3><p class="tx">🎬 Ver Demos en TikTok</p></a>
-        <a href="https://www.facebook.com/share/1bPqDncVoe/" target="_blank" rel="noopener" class="card"><div class="ico"><i class="fab fa-facebook"></i></div><h3 class="ct">📘 Facebook</h3><p class="tx">👍 Síguenos en Facebook</p></a>
-      </div>
-    </div></div></div>
-  </section>
+    <!-- Botón WhatsApp Flotante -->
+    <a href="https://wa.me/50360035661" objetivo="_en blanco" clase="pulso flotante de WhatsApp">
+        <i clase="fab fa-whatsapp"></i>
+    </a>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="visor">
-      <model-viewer id="mascota-3d" src="mascota-Optimized.glb" camera-controls auto-rotate rotation-per-second="15deg" shadow-intensity="1" exposure="1.1" interaction-prompt="none"></model-viewer>
-      <span>🖱️ Arrastra para rotar · Scroll para zoom</span>
-    </div>
-    <div class="footer-content">
-      <div class="footer-logo">
-        <img src="logomaxterm.png" alt=„Maxterm" onerror="este.src='https://placehold.co/50x50/fff/000?text=M'">
-        <div clase="texto de pie de página"><h3>Maxterm Soluciones Informáticas y de Diseño</h3><p>Transformando ideas en realidades digitales</p></div>
-      </div>
-      <div clase="pie-social">
-        <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" objetivo="_en blanco" rel="noopener" aria-label=„TikTok"><i clase="fab fa-tiktok"></i></a>
-        <a href="https://www.facebook.com/share/1bPqDncVoe/" objetivo="_en blanco" rel="noopener" aria-label=„Facebook"><i clase="fab fa-facebook"></i></a>
-      </div>
-      <div clase="enlaces de pie de página">
-        <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#planes">Aviones</a><a href="#contacto">Contacto</a>
-      </div>
-    </div>
-    <div clase="pie inferior">&copiar; 2024 Maxterm Soluciones. Todos los derechos reservados.</div>
-  </pie>
-</div>
-
-<a href="https://wa.me/50360035661" objetivo="_en blanco" rel="noopener" clase="wa-float" aria-label=„WhatsApp"><i clase="fab fa-whatsapp"></i></a>
-
-<script>
-(función () {
-  // Suavidad de las capas: 0.04 = muy lenta y flotante, 0.2 = más directa
-  const SUAVIDAD = 0,08;
-
-  const $ = id => documento.getElementById(id);
-  const abrazadera = (v, a, b) => Matemáticas.max(a, Matemáticas.min(b, v));
-  const sc = $('desplazarse');
-
-  /*---- Menú----*/
-  const tg = $('alternar menú'), pn = $('panel de menú'), ov = $('superposición de menú');
-  const menú = en => [tg, pn, ov].para cada uno(el => el.lista de clases.alternar('activo', en));
-  tg.addEventListener('clic', () => menú(!pn.lista de clases.contiene('activo')));
-  ov.addEventListener('clic', () => menú(falso));
-
-  documento.Selector de consultasTodos('a[href^="#"]').para cada uno(a => a.addEventListener('clic', e => {
-    const t = documento.Selector de consultas(a.obtener atributo('href'));
-    si (!t) retorno;
-    e.PrevenirPredeterminado();
-    menú(falso);
-    sc.desplazarse hasta({ top: t.desplazamiento superior, comportamiento: 'suave' });
-  }));
-
-  /* ---- Modelo 3D: pausa la rotación de las personas que interactúan ---- */
-  const m = $('mascota-3d');
-  si (m) {
-    ['apagado con el ratón', 'inicio táctil'].para cada uno(e => m.addEventListener(e, () => m.autoRotate = falso));
-    ['ratón arriba', 'touchend'].para cada uno(e => m.addEventListener(e, () => m.autoRotate = verdadero));
-  }
-
-  /* ---- Capas: el scroll fija el objetivo, la animación lo alcanza con suavidad ---- */
-  const suave = t => t * t * (3 - 2 * t); // arregla y frena despacho
-  const Héroes = documento.Selector de consultasTodos('.héroe');
-  const otras = ['servicios', 'portafolio', 'aviones', 'contacto'].mapa(id => ({ el: $('capa1-' + id), sec: $(id), obj: 0, ver: 0 }));
-  const ini = [
-    { el: $('capa1-inicio'), a: 0, b: 0,45, obj: 0, ver: 0 },
-    { el: $('capa2-inicio'), a: 0,45, b: 0,9, obj: 0, ver: 0 },
-  ];
-  const todas = [...ini, ...otras];
-  dejar corriendo = falso, primera = verdadero;
-
-  función pintar(c) {
-    const t = suave(c.ver);
-    c.el.estilo.transformar = `traducirY(${(1 - t) * 100}%)`;
-    c.el.estilo.opacidad = c.ver > 0,001 ? '1' : '0';
-  }
-
-  función objetivos() {
-    const vh = altura interior, st = sc.scrollTop, i = $('inicio');
-
-    // Inicio: avance dentro de su tramo fijo de 300dvh
-    const p = abrazadera((st - i.desplazamiento superior) / Matemáticas.max(1, i.altura de compensación - vh), 0, 1);
-    ini.para cada uno(c => c.obj = abrazadera((p - c.a) / (c.b - c.a), 0, 1));
-    const idx = p < 0,4 ? 0 : p < 0,75 ? 1 : 2;
-    Héroes.para cada uno((h, n) => h.lista de clases.alternar('en', n === idx));
-
-    // Otras secciones: la capa sube duro ~1 bolsa de scroll,
-    // desde que la sección asoma (60% de alto) hasta que la pase medio alto
-    otras.para cada uno(c => {
-      const arriba = c.sec.desplazamiento superior - st;
-      c.obj = abrazadera((vh * 0,6 - arriba) / (vh * 1.1), 0, 1);
-    });
-
-    si (primera) { todas.para cada uno(c => { c.ver = c.obj; pintar(c); }); primera = falso; }
-    si (!corriendo) { corriendo = verdadero; solicitudAnimationFrame(animar); }
-  }
-
-  función animar() {
-    dejar activo = falso;
-    todas.para cada uno(c => {
-      const d = c.obj - c.ver;
-      si (Matemáticas.abdominales(d) > 0,0005) { c.ver += d * SUAVIDAD; activo = verdadero; }
-      else c.ver = c.obj;
-      pintar(c);
-    });
-    si (activo) solicitudAnimationFrame(animar); else corriendo = falso;
-  }
-
-  sc.addEventListener('desplazarse', objetivos, { pasivo: verdadero });
-  addEventListener('cambiar tamaño', objetivos);
-  objetivos();
-})();
-</script>
+    <!-- Guiones -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
 </cuerpo>
 </html>
