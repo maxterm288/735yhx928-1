@@ -236,7 +236,7 @@ body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif
     <div class="footer-content">
       <div class="footer-logo">
         <img src="logomaxterm.png" alt=„Maxterm" onerror="este.src='https://placehold.co/50x50/fff/000?text=M'">
-        <div clase="texto de pie de página"><h3>Maxterm Soluciones Informáticas y de Diseño</h3><p>Transformando ideas en realidades digitales</p></div>
+        <div clasa="texto de pie de página"><h3>Maxterm Soluciones Informáticas y de Diseño</h3><p>Transformando ideas en realidades digitales</p></div>
       </div>
       <div clase="pie-social">
         <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" objetivo="_en blanco" rel="noopener" aria-label=„TikTok"><i clase="fab fa-tiktok"></i></a>
@@ -246,7 +246,7 @@ body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif
         <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#planes">Aviones</a><a href="#contacto">Contacto</a>
       </div>
     </div>
-    <div clase="pie inferior">&copiar; 2024 Maxterm Soluciones. Todos los derechos reservados.</div>
+    <div clase="pastel inferior">&copiar; 2024 Maxterm Soluciones. Todos los derechos reservados.</div>
   </pie>
 </div>
 
@@ -259,10 +259,10 @@ body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif
 
   const $ = id => documento.getElementById(id);
   const abrazadera = (v, a, b) => Matemáticas.max(a, Matemáticas.min(b, v));
-  const sc = $('desplazarse');
+  const sc = $('desplazar');
 
   /*---- Menú----*/
-  const tg = $('alternar menú'), pn = $('panel de menú'), ov = $('superposición de menú');
+  const tg = $('alternar menú'), pn = $('panel de menú'), ov = $('superposición de hombre');
   const menú = en => [tg, pn, ov].para cada uno(el => el.lista de clases.alternar('activo', en));
   tg.addEventListener('clic', () => menú(!pn.lista de clases.contiene('activo')));
   ov.addEventListener('clic', () => menú(falso));
@@ -279,11 +279,11 @@ body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif
   const m = $('mascota-3d');
   si (m) {
     ['apagado con el ratón', 'inicio táctil'].para cada uno(e => m.addEventListener(e, () => m.autoRotate = falso));
-    ['ratón arriba', 'touchend'].para cada uno(e => m.addEventListener(e, () => m.autoRotate = verdadero));
+    ['ratón arriba', 'touchend'].para cada uno(e => m.addEventListener(e, () => m.autoRotate = verdederadero));
   }
 
   /* ---- Capas: el scroll fija el objetivo, la animación lo alcanza con suavidad ---- */
-  const suave = t => t * t * (3 - 2 * t); // arregla y frena despacho
+  const suave = t => t * t * (3 - 2 * t); //arregla y frena despacho
   const Héroes = documento.Selector de consultasTodos('.héroe');
   const otras = ['servicios', 'portafolio', 'aviones', 'contacto'].mapa(id => ({ el: $('capa1-' + id), sec: $(id), obj: 0, ver: 0 }));
   const ini = [
@@ -291,19 +291,19 @@ body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif
     { el: $('capa2-inicio'), a: 0,45, b: 0,9, obj: 0, ver: 0 },
   ];
   const todas = [...ini, ...otras];
-  dejar corriendo = falso, primera = verdadero;
+  dejar corriendo = falso, primera = verdederadero;
 
   función pintar(c) {
     const t = suave(c.ver);
-    c.el.estilo.transformar = `traducirY(${(1 - t) * 100}%)`;
+    c.el.estilo.transformar = `traducción(${(1 - t) * 100}%)`;
     c.el.estilo.opacidad = c.ver > 0,001 ? '1' : '0';
   }
 
   función objetivos() {
-    const vh = altura interior, st = sc.scrollTop, i = $('inicio');
+    const vh = alta interior, st = sc.scrollTop, i = $('inicio');
 
     // Inicio: avance dentro de su tramo fijo de 300dvh
-    const p = abrazadera((st - i.desplazamiento superior) / Matemáticas.max(1, i.altura de compensación - vh), 0, 1);
+    const p = abrazadera((st - i.desplazamiento superior) / Matemáticas.max(1, i.alta de compensación - vh), 0, 1);
     ini.para cada uno(c => c.obj = abrazadera((p - c.a) / (c.b - c.a), 0, 1));
     const idx = p < 0,4 ? 0 : p < 0,75 ? 1 : 2;
     Héroes.para cada uno((h, n) => h.lista de clases.alternar('en', n === idx));
@@ -316,24 +316,24 @@ body{position:fixed;inset:0;background:#000;color:#fff;font-family:Georgia,serif
     });
 
     si (primera) { todas.para cada uno(c => { c.ver = c.obj; pintar(c); }); primera = falso; }
-    si (!corriendo) { corriendo = verdadero; solicitudAnimationFrame(animar); }
+    si (!corriendo) { corriendo = verdederadero; solicitudAnimationFrame(animar); }
   }
 
   función animar() {
     dejar activo = falso;
     todas.para cada uno(c => {
       const d = c.obj - c.ver;
-      si (Matemáticas.abdominales(d) > 0,0005) { c.ver += d * SUAVIDAD; activo = verdadero; }
+      si (Matemáticas.abdominales(d) > 0,0005) { c.ver += d * SUAVIDAD; activo = verdederadero; }
       else c.ver = c.obj;
       pintar(c);
     });
     si (activo) solicitudAnimationFrame(animar); else corriendo = falso;
   }
 
-  sc.addEventListener('desplazarse', objetivos, { pasivo: verdadero });
+  sc.addEventListener('desplazar', objetivos, { pasivo: verdederadero });
   addEventListener('cambiar tamaño', objetivos);
   objetivos();
 })();
 </script>
-</cuerpo>
+</cuervo>
 </html>
