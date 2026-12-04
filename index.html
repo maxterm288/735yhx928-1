@@ -10,11 +10,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="logomaxterm.png">
+
+    <!-- Model Viewer para el .glb -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        /* Estilo mínimo para que la mascota 3D se vea bien en el footer */
+        .footer-mascot {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .footer-mascot model-viewer {
+            width: 180px;
+            height: 180px;
+            background: transparent;
+            --poster-color: transparent;
+        }
+    </style>
 </head>
 <body>
     <!-- Fondo de partículas -->
     <div id="particles-js"></div>
-    
+
     <!-- Header/Navbar -->
     <header class="header">
         <div class="container">
@@ -23,14 +41,14 @@
                     <img src="logomaxterm.png" alt="Maxterm Soluciones" id="logo-img">
                     <span class="logo-text">MAXTERM</span>
                 </a>
-                
+
                 <ul class="nav-menu">
                     <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
                     <li class="nav-item"><a href="#servicios" class="nav-link">Servicios</a></li>
                     <li class="nav-item"><a href="#planes" class="nav-link">Planes</a></li>
                     <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
                 </ul>
-                
+
                 <div class="hamburger">
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -48,10 +66,9 @@
                     <span class="text-gradient">MAXTERM</span>
                     <span class="typewriter">Soluciones Informáticas y de Diseño</span>
                 </h1>
-<p class="hero-subtitle">Transformo ideas en <span class="text-neon">ecosistemas digitales</span> completos</p>
-<p class="hero-text">MAXTERM por Mario Sandoval • Desde diseño vectorial y modelado 3D hasta desarrollo full-stack y automatización inteligente. Soluciones que integran creatividad y tecnología.</p>
-                
-                
+                <p class="hero-subtitle">Transformo ideas en <span class="text-neon">ecosistemas digitales</span> completos</p>
+                <p class="hero-text">MAXTERM por Mario Sandoval • Desde diseño vectorial y modelado 3D hasta desarrollo full-stack y automatización inteligente. Soluciones que integran creatividad y tecnología.</p>
+
                 <div class="hero-buttons">
                     <a href="#contacto" class="btn btn-primary pulse">
                         <i class="fas fa-rocket"></i> Iniciar Proyecto
@@ -68,58 +85,40 @@
     <section class="services" id="servicios">
         <div class="container">
             <h2 class="section-title">Soluciones Integrales para tu <span class="text-gradient">Negocio Digital</span></h2>
-            
+
             <div class="services-grid">
-                <!-- Servicio 1 -->
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
                     <h3 class="service-title">🌐 DESARROLLO WEB</h3>
                     <p class="service-text">Landing pages, sitios corporativos y aplicaciones web completas con frontend moderno y backend robusto.</p>
                 </div>
-                
-                <!-- Servicio 2 -->
+
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
                     <h3 class="service-title">💻 SISTEMAS Y PROGRAMAS</h3>
                     <p class="service-text">Aplicaciones de escritorio, sistemas de gestión, plataformas con base de datos y autenticación.</p>
                 </div>
-                
-                <!-- Servicio 3 -->
+
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-palette"></i></div>
                     <h3 class="service-title">🎨 DISEÑO GRÁFICO</h3>
                     <p class="service-text">Branding completo, identidad visual, logos, posts para redes sociales y diseño UI/UX profesional.</p>
                 </div>
-                
-                <!-- Servicio 4 -->
+
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-cube"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-cube"></i></div>
                     <h3 class="service-title">🎭 MODELADO 3D</h3>
                     <p class="service-text">Modelado de productos, personajes, arquitectura, renders profesionales y modelos interactivos para web.</p>
                 </div>
-                
-                <!-- Servicio 5 -->
+
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-robot"></i></div>
                     <h3 class="service-title">⚙️ AUTOMATIZACIÓN</h3>
                     <p class="service-text">Automatizo procesos repetitivos, genero reportes automáticos, creo bots y scripts personalizados.</p>
                 </div>
-                
-                <!-- Servicio 6 -->
+
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-puzzle-piece"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-puzzle-piece"></i></div>
                     <h3 class="service-title">🛠️ INTEGRACIÓN TOTAL</h3>
                     <p class="service-text">Combino todos estos servicios en soluciones completas que funcionan como un solo ecosistema.</p>
                 </div>
@@ -132,7 +131,7 @@
         <div class="container">
             <h2 class="section-title">Proyectos <span class="text-gradient">Realizados</span></h2>
             <p class="section-subtitle">Mira ejemplos de soluciones completas implementadas</p>
-            
+
             <div class="portfolio-button">
                 <a href="https://marue2728.github.io/Portafolio/" target="_blank" class="btn btn-accent btn-large pulse">
                     <i class="fas fa-external-link-alt"></i> 🔍 VER PORTAFOLIO COMPLETO DE PROYECTOS DE MUESTRA
@@ -145,9 +144,8 @@
     <section class="plans" id="planes">
         <div class="container">
             <h2 class="section-title">Paquetes de <span class="text-gradient">Soluciones Personalizadas</span></h2>
-            
+
             <div class="plans-grid">
-                <!-- Plan Básico -->
                 <div class="plan-card">
                     <div class="plan-header">
                         <h3 class="plan-title">PLAN BÁSICO</h3>
@@ -159,113 +157,110 @@
                         </a>
                     </div>
                 </div>
-                
-                <!-- Plan Estándar -->
+
                 <div class="plan-card featured">
                     <div class="plan-header">
                         <h3 class="plan-title">PLAN ESTÁNDAR</h3>
                         <div class="plan-badge popular">Popular</div>
                     </div>
                     <div class="plan-content">
-                        <a href="planestandar.pdf" descargar clase="btn btn-descargar">
-                            <i clase="descarga fas fa"></i> DESCARGAR PDF DETALLADO
+                        <a href="planestandar.pdf" download class="btn btn-download">
+                            <i class="fas fa-download"></i> DESCARGAR PDF DETALLADO
                         </a>
                     </div>
                 </div>
-                
-                <!-- Plan Pro -->
-                <div clase="tarjeta de plan">
-                    <div clase="encabezado del plan">
-                        <h3 clase="título del plan">PLAN PRO</h3>
-                        <div clase="plan-insignia">Premium</div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-title">PLAN PRO</h3>
+                        <div class="plan-badge">Premium</div>
                     </div>
-                    <div clase="contenido del plan">
-                        <a href="planpro.pdf" descargar clase="btn btn-descargar">
-                            <i clase="descarga fas fa"></i> DESCARGAR PDF DETALLADO
+                    <div class="plan-content">
+                        <a href="planpro.pdf" download class="btn btn-download">
+                            <i class="fas fa-download"></i> DESCARGAR PDF DETALLADO
                         </a>
                     </div>
                 </div>
             </div>
-            
-            <p clase="nota de planes">* Todos los aviones son personalizables. Contáctame para ajustar a tus necesidades específicas.</p>
+
+            <p class="plans-note">* Todos los planes son personalizables. Contáctame para ajustar a tus necesidades específicas.</p>
         </div>
-    </sección>
+    </section>
 
     <!-- Sección Contacto -->
-    <sección clase="contacto" id="contacto">
-        <div clase="contenedor">
-            <h2 clase="título de la sección">Hablemos de tu <span clase="gradiente de texto">Proyecto</span></h2>
-            
-            <div clase="cuadrícula de contacto">
-                <!-- WhatsApp -->
-                <a href="https://wa.me/50360035661" objetivo="_en blanco" clase="Whatsapp con tarjeta de contacto">
-                    <div clase="icono de contacto">
-                        <i clase="fab fa-whatsapp"></i>
-                    </div>
-                    <h3 clase="título de contacto">📱 WhatsApp Directo</h3>
-                    <p clase="texto de contacto">💬 Chat Directo por WhatsApp</p>
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Hablemos de tu <span class="text-gradient">Proyecto</span></h2>
+
+            <div class="contact-grid">
+                <a href="https://wa.me/50360035661" target="_blank" class="contact-card whatsapp">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h3 class="contact-title">📱 WhatsApp Directo</h3>
+                    <p class="contact-text">💬 Chat Directo por WhatsApp</p>
                 </a>
-                
-                <!-- Correo electrónico -->
-                <a href="mailto:maxterm288@gmail.com" clase="correo electrónico con tarjeta de contacto">
-                    <div clase="icono de contacto">
-                        <i clase="sobre fas fa"></i>
-                    </div>
-                    <h3 clase="título de contacto">📧 Consulta por correo electrónico</h3>
-                    <p clase="texto de contacto">✉️ Enviar Correo Electrónico</p>
+
+                <a href="mailto:maxterm288@gmail.com" class="contact-card email">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h3 class="contact-title">📧 Consulta por correo electrónico</h3>
+                    <p class="contact-text">✉️ Enviar Correo Electrónico</p>
                 </a>
-                
-                <!-- TikTok -->
-                <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" objetivo="_en blanco" clase="tarjeta de contacto tiktok">
-                    <div clase="icono de contacto">
-                        <i clase="fab fa-tiktok"></i>
-                    </div>
-                    <h3 clase="título de contacto">🎥 TikTok Profesional</h3>
-                    <p clase="texto de contacto">🎬 Ver Demos en TikTok</p>
+
+                <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" target="_blank" class="contact-card tiktok">
+                    <div class="contact-icon"><i class="fab fa-tiktok"></i></div>
+                    <h3 class="contact-title">🎥 TikTok Profesional</h3>
+                    <p class="contact-text">🎬 Ver Demos en TikTok</p>
                 </a>
             </div>
         </div>
-    </sección>
+    </section>
 
-    <!-- Pie de página -->
-    <pie clase="pie de página">
-        <div clase="contenedor">
-            <div clase="contenido del pie de página">
-                <div clase="logotipo de pie de página">
-                    <img src="logomaxterm.png" alt=„Maxterm" clase="footer-logo-img">
-                    <div clase="texto de pie de página">
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="logomaxterm.png" alt="Maxterm" class="footer-logo-img">
+                    <div class="footer-text">
                         <h3>Maxterm Soluciones Informáticas y de Diseño</h3>
                         <p>Transformando ideas en realidades digitales</p>
                     </div>
                 </div>
-                
-                <div clase="pie-social">
-                    <a href="https://vm.tiktok.com/ZMHwsTttoCdve-rdPA2/" objetivo="_en blanco" clase="enlace social">
-                        <i clase="fab fa-tiktok"></i>
-                    </a>
+
+                <!-- 🔽 MASCOTA 3D (reemplaza al ícono de TikTok) -->
+                <div class="footer-mascot">
+                    <model-viewer
+                        src="mascota-Optimized.glb"
+                        alt="Mascota 3D Maxterm"
+                        auto-rotate
+                        camera-controls
+                        shadow-intensity="1"
+                        exposure="1"
+                        interaction-prompt="none"
+                        disable-zoom
+                    ></model-viewer>
                 </div>
-                
-                <div clase="enlaces de pie de página">
+
+                <div class="footer-links">
                     <a href="#inicio">Inicio</a>
                     <a href="#servicios">Servicios</a>
-                    <a href="#planes">Aviones</a>
+                    <a href="#planes">Planes</a>
                     <a href="#contacto">Contacto</a>
                 </div>
             </div>
-            
-            <div clase="pie inferior">
-                <p>&copiar; 2024 Maxterm Soluciones. Todos los derechos reservados.</p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Maxterm Soluciones. Todos los derechos reservados.</p>
             </div>
         </div>
-    </pie>
+    </footer>
 
     <!-- Botón WhatsApp Flotante -->
-    <a href="https://wa.me/50360035661" objetivo="_en blanco" clase="pulso flotante de WhatsApp">
-        <i clase="fab fa-whatsapp"></i>
+    <a href="https://wa.me/50360035661" target="_blank" class="whatsapp-float pulse">
+        <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- Guiones -->
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="script.js"></script>
-</cuerpo>
+</body>
 </html>
